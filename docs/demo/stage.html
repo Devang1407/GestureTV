@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GestureTV demo stage</title>
+<!-- Recording stage for docs/media/demo.gif (see record-demo.mjs). The left frame is the real
+     glasses app in an iframe. The right frame is the TV: an illustration that changes only when a
+     command reaches the receiver, or a real recording of the TV composited in later (#tv is the slot). -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #ffffff; --surface: #f4f4f4; --ink: #111111; --muted: #6b6b6b; --accent: #1a4be0; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; background: var(--bg); color: var(--ink);
+    font-family: "Schibsted Grotesk", sans-serif; letter-spacing: -0.01em; }
+  .mark { position: absolute; left: 48px; top: 34px; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+  .mark svg { width: 32px; height: 32px; }
+  .note { position: absolute; right: 48px; top: 41px; font-size: 15px; font-weight: 600; color: var(--muted); }
+  .cap { position: absolute; font-size: 15px; font-weight: 600; color: var(--muted); }
+  /* the two frames share a top edge */
+  .glasses { position: absolute; left: 48px; top: 120px; width: 480px; height: 480px; border-radius: 4px; overflow: hidden; background: #000; }
+  iframe { width: 600px; height: 600px; border: 0; transform: scale(.8); transform-origin: 0 0; background: #000; }
+  #tv { position: absolute; left: 568px; top: 120px; width: 664px; height: 374px; border-radius: 4px; overflow: hidden; background: #111; }
+  /* gesture line under the frames */
+  .gesture { position: absolute; left: 48px; top: 626px; font-weight: 800; font-size: 44px; letter-spacing: -0.04em; line-height: 1; }
+  .result { position: absolute; left: 568px; top: 640px; font-weight: 600; font-size: 24px; letter-spacing: -0.02em; }
+  .result b { color: var(--accent); font-weight: 800; }
+  /* illustrated TV (flat) */
+  .launcher { position: absolute; inset: 0; padding: 26px 28px; color: #fff; }
+  .tabs { display: flex; gap: 22px; font-size: 15px; font-weight: 600; color: #8a8a8a; margin-bottom: 18px; }
+  .tabs b { color: #fff; }
+  .row-title { font-size: 14px; font-weight: 600; color: #8a8a8a; margin-bottom: 9px; }
+  .row { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-bottom: 20px; }
+  .tile { height: 86px; border-radius: 4px; position: relative; }
+  .tile span { position: absolute; left: 9px; bottom: 7px; font-size: 13px; font-weight: 600; color: #fff; }
+  .tile.focus { outline: 3px solid #fff; outline-offset: 3px; }
+  .player { position: absolute; inset: 0; display: none; padding: 28px; color: #fff; flex-direction: column; justify-content: flex-end; }
+  .player.on { display: flex; }
+  .player h3 { font-weight: 800; font-size: 34px; letter-spacing: -0.03em; margin-bottom: 14px; }
+  .player .bar { height: 4px; background: rgba(255,255,255,.3); } .player .bar i { display: block; height: 100%; width: 34%; background: #fff; }
+  .player .state { position: absolute; left: 28px; top: 26px; font-weight: 800; font-size: 15px; letter-spacing: .04em; padding: 6px 10px; background: #fff; color: #111; display: none; }
+  .player .state.show { display: block; }
+  .vol { position: absolute; right: 24px; top: 70px; bottom: 70px; width: 12px; background: rgba(255,255,255,.25); display: none; flex-direction: column; justify-content: flex-end; }
+  .vol.show { display: flex; } .vol i { display: block; width: 100%; background: #fff; }
+  /* title and end cards */
+  .card { position: absolute; inset: 0; background: var(--bg); padding: 48px; z-index: 5; }
+  .card.hide { display: none; }
+  .card h1 { position: absolute; left: 48px; top: 230px; font-weight: 800; font-size: 120px; line-height: 0.88; letter-spacing: -0.05em; }
+  .card p { position: absolute; left: 48px; bottom: 56px; font-size: 22px; line-height: 1.4; color: var(--muted); max-width: 720px; }
+  .card p b { color: var(--accent); font-weight: 600; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="4" fill="#111"/><rect x="13" y="15" width="38" height="26" rx="2" fill="none" stroke="#fff" stroke-width="4.5"/><path d="M29 22.5v11l9-5.5z" fill="#fff"/><path d="M32 41v6M23 49h18" stroke="#fff" stroke-width="4.5"/></symbol>
+  </svg>
+  <div class="mark"><svg><use href="#logo"/></svg>GestureTV</div>
+  <div class="note" id="note">Real glasses app · real relay · TV illustrated</div>
+
+  <div class="cap" style="left:48px;top:92px">On the glasses</div>
+  <div class="glasses"><iframe id="app" title="GestureTV" src="about:blank"></iframe></div>
+
+  <div class="cap" style="left:568px;top:92px">On the TV</div>
+  <div id="tv">
+    <div class="launcher" id="launcher">
+      <div class="tabs"><b>Home</b><span>Movies</span><span>Shows</span><span>Apps</span></div>
+      <p class="row-title">Continue watching</p>
+      <div class="row" id="r0"></div>
+      <p class="row-title">Recommended</p>
+      <div class="row" id="r1"></div>
+    </div>
+    <div class="player" id="player"><div class="state" id="pstate">PAUSED</div><h3 id="ptitle"></h3><div class="bar"><i></i></div></div>
+    <div class="vol" id="vol"><i id="voli"></i></div>
+  </div>
+
+  <div class="gesture" id="cg"></div>
+  <div class="result" id="cr"></div>
+
+  <div class="card" id="intro">
+    <div class="mark" style="left:48px;top:34px"><svg><use href="#logo"/></svg>GestureTV</div>
+    <h1>Swipe, pinch, drag.<br>The TV follows.</h1>
+    <p>Meta Ray-Ban Display glasses and the Meta Neural Band as a Fire TV remote.</p>
+  </div>
+  <div class="card hide" id="outro">
+    <div class="mark" style="left:48px;top:34px"><svg><use href="#logo"/></svg>GestureTV</div>
+    <h1>Open source.<br>Self-hosted.</h1>
+    <p>Runs on your own free Cloudflare account. No computer or phone left on. <b>github.com/Devang1407/GestureTV</b></p>
+  </div>
+
+<script>
+  const TITLES = [['Northern Lights', '#2f4a6b'], ['Deep Blue', '#24506a'], ['City Nights', '#4a3a5c'], ['Desert Run', '#7a5a35'], ['Alpine', '#3f5f50'],
+                  ['Neon Drive', '#5c3a4a'], ['Coral Reef', '#6a4846'], ['Starfield', '#2e3346'], ['Rainforest', '#3c5a35'], ['Old Harbor', '#4a5058']];
+  const tiles = [];
+  TITLES.forEach(([name, c], i) => {
+    const t = document.createElement('div');
+    t.className = 'tile';
+    t.style.background = c;
+    t.innerHTML = `<span>${name}</span>`;
+    document.getElementById(i < 5 ? 'r0' : 'r1').append(t);
+    tiles.push(t);
+  });
+  const tv = {focus: 0, playing: false, paused: false, volume: 6, timers: {}};
+  const $ = id => document.getElementById(id);
+  function render() {
+    tiles.forEach((t, i) => t.classList.toggle('focus', i === tv.focus && !tv.playing));
+    $('launcher').style.display = tv.playing ? 'none' : 'block';
+    $('player').classList.toggle('on', tv.playing);
+    if (tv.playing) { $('player').style.background = TITLES[tv.focus][1]; $('ptitle').textContent = TITLES[tv.focus][0]; }
+  }
+  function flash(id, ms) {
+    $(id).classList.add('show');
+    clearTimeout(tv.timers[id]);
+    tv.timers[id] = setTimeout(() => $(id).classList.remove('show'), ms);
+  }
+  // Called by record-demo.mjs when the receiver gets a command.
+  window.tvCommand = command => {
+    const col = tv.focus % 5, row = Math.floor(tv.focus / 5);
+    switch (command) {
+      case 'left': if (!tv.playing && col > 0) tv.focus--; break;
+      case 'right': if (!tv.playing && col < 4) tv.focus++; break;
+      case 'up': if (!tv.playing && row > 0) tv.focus -= 5; break;
+      case 'down': if (!tv.playing && row < 1) tv.focus += 5; break;
+      case 'select': if (!tv.playing) { tv.playing = true; tv.paused = false; } break;
+      case 'back': tv.playing = false; break;
+      case 'home': tv.playing = false; tv.focus = 0; break;
+      case 'play_pause': if (tv.playing) { tv.paused = !tv.paused; $('pstate').textContent = tv.paused ? 'PAUSED' : 'PLAYING'; flash('pstate', 1400); } break;
+      case 'volume_up': case 'volume_down':
+        tv.volume = Math.max(0, Math.min(10, tv.volume + (command === 'volume_up' ? 1 : -1)));
+        $('voli').style.height = `${tv.volume * 10}%`;
+        flash('vol', 1300);
+        break;
+    }
+    render();
+  };
+  // Gesture on the left, what the TV gets on the right.
+  window.caption = (_icon, gesture, result) => {
+    $('cg').textContent = gesture;
+    $('cr').innerHTML = result.startsWith('TV ') ? `TV gets <b>${result.slice(3)}</b>` : result;
+  };
+  window.dragTrail = () => {};
+  window.card = (id, show) => $(id).classList.toggle('hide', !show);
+  window.setNote = text => { $('note').textContent = text; };
+  $('voli').style.height = '60%';
+  render();
+</script>
+</body>
+</html>

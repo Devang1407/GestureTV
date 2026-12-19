@@ -1,0 +1,38 @@
+name: Device report
+description: Tell us how GestureTV works on your TV.
+labels: [device report]
+body:
+  - type: input
+    id: tv
+    attributes:
+      label: TV model
+      description: "Settings → My Fire TV → About"
+    validations:
+      required: true
+  - type: input
+    id: fireos
+    attributes:
+      label: Fire OS version
+    validations:
+      required: true
+  - type: input
+    id: glasses
+    attributes:
+      label: Glasses software version
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works?
+      options:
+        - label: Setup (install, provision, PIN pairing)
+        - label: D-pad and Select
+        - label: Back (pinch and drag left, or TV controls)
+        - label: Home
+        - label: Volume up/down
+        - label: Play/Pause
+        - label: Reconnects after a TV restart
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything that failed or behaved differently. Remove any codes, tokens, URLs or IP addresses.

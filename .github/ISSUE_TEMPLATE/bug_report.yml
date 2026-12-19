@@ -1,0 +1,37 @@
+name: Bug report
+description: Something doesn't work as documented.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please don't include pairing codes, setup tokens, Worker URLs or IP addresses. Report security issues privately (Security tab → Report a vulnerability).
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: dropdown
+    id: part
+    attributes:
+      label: Which part?
+      options: [Setup tool, Glasses app, Relay (Cloudflare Worker), Fire TV receiver, Computer bridge (fallback), Docs]
+    validations:
+      required: true
+  - type: input
+    id: tv
+    attributes:
+      label: TV model and Fire OS version
+      description: "Settings → My Fire TV → About (for example: Insignia AFTJMST12, Fire OS 6.7.0.8)"
+  - type: input
+    id: versions
+    attributes:
+      label: Receiver version and glasses software version
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output or status text
+      description: Setup tool output, the receiver's status screen, or the glasses app message. Remove any codes, tokens or URLs.
+      render: text

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: glasses/package-lock.json
+      - name: Bridge tests
+        run: npm test
+      - name: Install glasses app
+        working-directory: glasses
+        run: npm ci
+      - name: Build and leak audit
+        working-directory: glasses
+        run: npm run build && npm run audit
+      - name: Install Chromium
+        working-directory: glasses
+        run: npx playwright install --with-deps chromium
+      - name: Glasses feature tests
+        working-directory: glasses
+        run: npm run test:e2e

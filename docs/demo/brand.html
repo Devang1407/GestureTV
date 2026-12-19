@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>GestureTV brand</title>
+<!-- Source of the README banner (?banner, ?banner-dark), the social preview (?social) and the
+     gesture board (?board, ?board-light); see render-brand.mjs. Art direction: taste-skill
+     "The product performs" — sheet and biro palette, Schibsted Grotesk, real interface fragments. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #ffffff; --surface: #f4f4f4; --ink: #111111; --muted: #6b6b6b; --accent: #1a4be0; --accent-ink: #ffffff; --row: #ececec; }
+  body.dark { --bg: #111111; --surface: #1c1c1c; --ink: #ffffff; --muted: #a3a3a3; --row: #1c1c1c; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--bg); color: var(--ink); overflow: hidden; font-family: "Schibsted Grotesk", sans-serif; letter-spacing: -0.01em; }
+  .mark { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 22px; letter-spacing: -0.03em; }
+  .mark svg { width: 34px; height: 34px; }
+  section { display: none; width: 100vw; height: 100vh; position: relative; }
+
+  /* banner: headline left, the real glasses screen as the picture, cropped by the right edge */
+  .banner { padding: 40px 48px; }
+  .banner h1 { position: absolute; left: 48px; top: 120px; font-weight: 800; font-size: 72px; line-height: 0.88; letter-spacing: -0.05em; }
+  .banner p { position: absolute; left: 48px; bottom: 40px; font-size: 20px; line-height: 1.4; color: var(--muted); max-width: 560px; }
+  .banner .frag { position: absolute; right: 0; top: 0; width: 480px; height: 100%; overflow: hidden; background: #000; }
+  .banner .frag img { width: 600px; height: 600px; display: block; margin-top: -84px; }
+  .banner .tvkey { position: absolute; right: 508px; top: 40px; font-weight: 600; font-size: 15px; color: var(--muted); }
+
+  /* social preview */
+  .social { padding: 56px; }
+  .social h1 { margin-top: 112px; font-weight: 800; font-size: 64px; line-height: 0.88; letter-spacing: -0.05em; }
+  .social p { margin-top: 24px; font-size: 24px; line-height: 1.35; color: var(--muted); max-width: 540px; }
+  .social .frag { position: absolute; right: 56px; top: 56px; width: 528px; height: 528px; overflow: hidden; background: #000; border-radius: 4px; }
+  .social .frag img { width: 528px; height: 528px; display: block; }
+  .social .foot { position: absolute; left: 56px; bottom: 52px; font-size: 18px; font-weight: 600; }
+  .social .foot b { color: var(--accent); font-weight: 600; }
+
+  /* gesture board */
+  .board { padding: 28px 12px; background: #111; color: #fff; height: auto; }
+  .board .head { display: flex; justify-content: space-between; align-items: baseline; padding: 0 20px 22px; }
+  .board .head h2 { font-weight: 800; font-size: 40px; letter-spacing: -0.04em; }
+  .board .head span { font-size: 17px; color: #a3a3a3; }
+  .rows { display: grid; gap: 4px; }
+  .r { display: grid; grid-template-columns: 4.3fr 2.2fr 4fr 1.6fr; align-items: center; height: 76px; padding: 0 20px; background: #1c1c1c; font-size: 22px; }
+  .r .g { font-weight: 800; font-size: 28px; letter-spacing: -0.03em; }
+  .r .w { color: #a3a3a3; font-weight: 600; font-size: 18px; }
+  .r .k { justify-self: end; font-weight: 800; font-size: 15px; letter-spacing: 0.02em; padding: 8px 12px; background: #fff; color: #111; }
+  .r .k.app { background: #3a3a3a; color: #fff; }
+  .r.open { height: auto; padding: 22px 20px 24px; background: var(--accent); align-items: start; }
+  .r.open .g { font-size: 40px; line-height: 0.95; }
+  .r.open .w, .r.open .d { color: #dfe6ff; }
+  .r.open .d { grid-column: 1 / 4; margin-top: 14px; font-size: 17px; line-height: 1.45; max-width: 760px; }
+  .r.open .k { color: var(--accent); }
+  .glyph { display: inline-block; width: 1.05em; text-align: center; color: #a3a3a3; font-weight: 600; }
+</style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="logo" viewBox="0 0 64 64"><rect width="64" height="64" rx="4" fill="currentColor"/><rect x="13" y="15" width="38" height="26" rx="2" fill="none" stroke="var(--bg)" stroke-width="4.5"/><path d="M29 22.5v11l9-5.5z" fill="var(--bg)"/><path d="M32 41v6M23 49h18" stroke="var(--bg)" stroke-width="4.5"/></symbol>
+  </svg>
+
+  <section class="banner" id="banner">
+    <div class="mark"><svg><use href="#logo"/></svg>GestureTV</div>
+    <h1>Swipe, pinch, drag.<br>The TV follows.</h1>
+    <p>Meta Ray-Ban Display glasses and the Neural Band as your Fire TV remote. Self-hosted, open source.</p>
+    <div class="tvkey">Real glasses screen →</div>
+    <div class="frag"><img src="glasses-direct.png" alt=""></div>
+  </section>
+
+  <section class="social" id="social">
+    <div class="mark"><svg><use href="#logo"/></svg>GestureTV</div>
+    <h1>Swipe, pinch, drag.<br>The TV follows.</h1>
+    <p>Control a Fire TV with Meta Ray-Ban Display glasses and the Meta Neural Band.</p>
+    <div class="foot">Open source · <b>github.com/Devang1407/GestureTV</b></div>
+    <div class="frag"><img src="glasses-direct.png" alt=""></div>
+  </section>
+
+  <section class="board" id="board">
+    <div class="head"><h2>What each gesture sends</h2><span>Meta Neural Band on the wrist · GestureTV open on the glasses</span></div>
+    <div class="rows">
+      <div class="r"><span class="g"><span class="glyph">↔</span> Swipe</span><span class="w">Direct nav</span><span class="w">Up, down, left, right on the TV</span><span class="k">D-PAD</span></div>
+      <div class="r"><span class="g"><span class="glyph">•</span> Pinch</span><span class="w">Direct nav</span><span class="w">Opens what the TV has focused</span><span class="k">SELECT</span></div>
+      <div class="r open"><span class="g">Pinch and<br>drag left</span><span class="w">Direct nav</span><span class="w">Goes back on the TV</span><span class="k">BACK</span>
+        <span class="d">Hold the pinch, move your hand left at least a short distance, release. One Back per gesture, sent on release; a drag that is cancelled sends nothing. A plain pinch is still Select.</span></div>
+      <div class="r"><span class="g"><span class="glyph">↔</span> Swipe, then pinch</span><span class="w">TV controls</span><span class="w">Volume up/down, Play/Pause, Home, Back</span><span class="k">CONTROLS</span></div>
+      <div class="r"><span class="g"><span class="glyph">↔</span> Swipe, then pinch</span><span class="w">Main menu</span><span class="w">Moves and opens in the app; the TV is untouched</span><span class="k app">APP</span></div>
+      <div class="r"><span class="g"><span class="glyph">↩</span> System Back</span><span class="w">Any screen</span><span class="w">Returns to the GestureTV menu; never sent to the TV</span><span class="k app">APP</span></div>
+    </div>
+  </section>
+
+  <script>
+    const mode = location.search.slice(1) || 'banner';
+    if (mode.endsWith('-dark')) document.body.classList.add('dark');
+    document.getElementById(mode.replace(/-dark$/, '')).style.display = 'block';
+  </script>
+</body>
+</html>

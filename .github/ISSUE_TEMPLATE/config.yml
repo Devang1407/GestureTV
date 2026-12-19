@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a security vulnerability
+    url: https://github.com/Devang1407/GestureTV/security/advisories/new
+    about: Please report security issues privately.
+  - name: Setup guide
+    url: https://github.com/Devang1407/GestureTV/blob/main/SETUP.md
+    about: Step-by-step setup and troubleshooting.
