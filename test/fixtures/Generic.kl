@@ -1,0 +1,19 @@
+# Excerpt of the key layout read from an Insignia Fire TV (Fire OS 6.7.0.8).
+# Only the entries GestureTV relies on, plus a few neighbours.
+# Origin: AOSP frameworks/base/data/keyboards/Generic.kl (Apache License 2.0).
+key 28    ENTER
+key 96    DPAD_CENTER
+key 102   MOVE_HOME
+key 103   DPAD_UP
+key 105   DPAD_LEFT
+key 106   DPAD_RIGHT
+key 108   DPAD_DOWN
+key 113   VOLUME_MUTE
+key 114   VOLUME_DOWN
+key 115   VOLUME_UP
+key 158   BACK
+key 164   MEDIA_PLAY_PAUSE
+key 172   HOME
+key 201   MEDIA_PAUSE
+key 207   MEDIA_PLAY
+key 353   DPAD_CENTER

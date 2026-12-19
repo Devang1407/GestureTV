@@ -1,0 +1,75 @@
+I: Bus=0018 Vendor=3697 Product=0001 Version=0001
+N: Name="MStar Smart TV IR Receiver"
+P: Phys=/dev/ir
+S: Sysfs=/devices/virtual/rc/rc0/input0
+U: Uniq=
+H: Handlers=event0 
+B: PROP=0
+B: EV=13
+B: KEY=13f00 0 0 0 c0000000 0 0 0 0 fc0000 0 102fc910 1538d1 0 0 0 6e000000 2108000 1b8 c000cc01 9e37c0 48007 f8100000 10000ffc
+B: MSC=10
+
+I: Bus=0006 Vendor=3697 Product=0001 Version=0001
+N: Name="MStar Utopia2k STR Virtual Wakeup Event"
+P: Phys=
+S: Sysfs=/devices/Mstar-utopia2k-str.17/input/input1
+U: Uniq=
+H: Handlers=event1 
+B: PROP=0
+B: EV=3
+B: KEY=c0000000 0 0 0 0 0 0 0 0 0 0 0 1e000000 0 0 0 100000 0 0 0
+
+I: Bus=0006 Vendor=3697 Product=0002 Version=0000
+N: Name="MStar Smart TV Keypad"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input2
+U: Uniq=
+H: Handlers=event2 
+B: PROP=0
+B: EV=3
+B: KEY=7fffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff fffffffe
+
+I: Bus=0005 Vendor=0000 Product=0000 Version=0008
+N: Name="amazon_touch"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input3
+U: Uniq=
+H: Handlers=event3 
+B: PROP=0
+B: EV=b
+B: KEY=400 0 0 0 0 0 0 0 0 0 0
+B: ABS=2650000 1000000
+
+I: Bus=0005 Vendor=0000 Product=0000 Version=0008
+N: Name="kcmouse"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input4
+U: Uniq=
+H: Handlers=mouse0 event4 
+B: PROP=0
+B: EV=7
+B: KEY=70000 0 0 0 0 0 0 0 0
+B: REL=103
+
+I: Bus=0005 Vendor=0000 Product=0000 Version=0008
+N: Name="amzkeyboard"
+P: Phys=
+S: Sysfs=/devices/virtual/input/input25
+U: Uniq=
+H: Handlers=event6 
+B: PROP=0
+B: EV=7
+B: KEY=2 0 0 0 7fffffff ffffffff ffffffff ffffffff ffffffff ffffffff ffffffff fffffffe
+B: REL=0
+
+I: Bus=0005 Vendor=0171 Product=0412 Version=000a
+N: Name="Amazon Fire TV Remote"
+P: Phys=
+S: Sysfs=/devices/virtual/misc/uhid/input141
+U: Uniq=08:EB:29:A9:1C:66
+H: Handlers=event5 
+B: PROP=0
+B: EV=100013
+B: KEY=80005000 0 0 1 c0000000 3007f 0 0 0 0 483ffff 17aff32d bf544446 0 0 1 2e130f93 8b17c007 ffff7bfa d9415fff febeffdf ffefffff ffffffff fffffffe
+B: MSC=10
+

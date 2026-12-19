@@ -1,0 +1,9 @@
+# Security headers for the GestureTV app (Cloudflare Workers static assets).
+# 'unsafe-inline' for styles: the UI Toolkit sets inline styles, and index.html
+# opts into wearable drag input with an inline <style>. Scripts stay 'self' only.
+/*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'; object-src 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()

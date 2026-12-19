@@ -1,0 +1,35 @@
+# GestureTV: one Cloudflare Worker serves the glasses web app (static assets)
+# and the relay API (/v1/*). Deploy from your own Cloudflare account:
+#   npm run deploy            (builds ../glasses first via the root setup tool)
+# Wrangler is pinned to 4.30.0 in package.json (newer releases need Node >= 22.19).
+name = "gesturetv"
+main = "src/index.js"
+compatibility_date = "2025-09-01"
+workers_dev = true
+
+[assets]
+# The built glasses app. /v1/* always reaches the Worker (relay); everything
+# else is served from here, with app routes (/direct, /pair, ...) falling back
+# to index.html.
+directory = "../glasses/dist"
+binding = "ASSETS"
+not_found_handling = "single-page-application"
+run_worker_first = ["/v1/*"]
+
+[vars]
+# The app's own origin is always allowed. List extra browser origins here only
+# if you also host the glasses app elsewhere (comma-separated).
+ALLOWED_ORIGINS = ""
+
+[[durable_objects.bindings]]
+name = "HOME"
+class_name = "Home"
+
+[[durable_objects.bindings]]
+name = "LOBBY"
+class_name = "Lobby"
+
+# Free plan: Durable Objects must be SQLite-backed.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Home", "Lobby"]

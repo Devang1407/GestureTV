@@ -1,0 +1,7 @@
+{
+  "version": "0.2.0",
+  "apk": "gesturetv-receiver-0.2.0.apk",
+  "url": "https://github.com/Devang1407/GestureTV/releases/download/receiver-v0.2.0/gesturetv-receiver-0.2.0.apk",
+  "sha256": "f2443b1ff2bbd654f206fe05a74284f67a654c9bfe0fc80da7c28bb8833bb80b",
+  "signingCertificateSha256": "66ac6eb42d5b241c95cb2a3aec5fba35f49fb2a7805d1cfd5d5d39386969eb2b"
+}

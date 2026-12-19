@@ -1,0 +1,13 @@
+{
+  "name": "gesturetv-relay",
+  "version": "0.1.0",
+  "description": "GestureTV cloud relay: pairs glasses with a home receiver and forwards allowlisted TV commands over WebSockets (Cloudflare Workers + Durable Objects).",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "dev": "npx --yes wrangler@4.30.0 dev",
+    "deploy": "npx --yes wrangler@4.30.0 deploy",
+    "test": "node test/relay.test.mjs"
+  }
+}

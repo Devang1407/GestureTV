@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="description" content="GestureTV: control your TV with Meta Ray-Ban Display and Neural Band gestures." />
+    <meta name="mrbd-web-app-capable" content="yes" />
+    <meta name="gesturetv-drag" content="on" />
+    <link rel="icon" type="image/png" href="./icon.png" />
+    <title>GestureTV</title>
+    <!-- Opts the page into wearable drag input (read by the glasses host once per load). -->
+    <style>
+      body {
+        touch-action: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

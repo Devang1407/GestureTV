@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GestureTV Remote</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <main class="remote">
+    <header class="bar">
+      <h1>GestureTV</h1>
+      <span id="conn" class="pill" data-state="connecting">Connecting…</span>
+    </header>
+    <p id="device" class="device">Fire TV</p>
+
+    <section class="direct" aria-labelledby="direct-title">
+      <button id="direct-toggle" class="direct-toggle" type="button" aria-pressed="false">
+        <span id="direct-title">Direct navigation: OFF</span>
+        <small id="direct-hint">Click to let Arrow keys and Enter control the TV</small>
+      </button>
+    </section>
+
+    <section class="dpad" aria-label="Directional controls">
+      <button type="button" class="key up" data-command="up" aria-label="Up">▲</button>
+      <button type="button" class="key left" data-command="left" aria-label="Left">◀</button>
+      <button type="button" class="key select" data-command="select" aria-label="Select">OK</button>
+      <button type="button" class="key right" data-command="right" aria-label="Right">▶</button>
+      <button type="button" class="key down" data-command="down" aria-label="Down">▼</button>
+    </section>
+
+    <section class="row" aria-label="System controls">
+      <button type="button" class="key" data-command="back">Back</button>
+      <button type="button" class="key" data-command="home">Home</button>
+      <button type="button" class="key" data-command="play_pause">Play/Pause</button>
+    </section>
+
+    <section class="row two" aria-label="Volume">
+      <button type="button" class="key" data-command="volume_down">Vol −</button>
+      <button type="button" class="key" data-command="volume_up">Vol +</button>
+    </section>
+
+    <section class="metrics" aria-label="Latency">
+      <div><span>Last</span><strong id="m-last">–</strong></div>
+      <div><span>ADB</span><strong id="m-adb">–</strong></div>
+      <div><span>Round trip</span><strong id="m-rtt">–</strong></div>
+      <div><span>Avg ADB</span><strong id="m-avg">–</strong></div>
+    </section>
+
+    <ol id="log" class="log" aria-live="polite"></ol>
+  </main>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "gesturetv",
+  "version": "0.1.0",
+  "description": "GestureTV: control a Fire TV with Meta Ray-Ban Display gestures. Self-hosted Cloudflare Worker (app + relay), Fire TV receiver app, and a local ADB bridge fallback.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=21.7"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "test:live": "node scripts/live-check.js",
+    "relay": "node receivers/mac-bridge/connector.mjs run",
+    "relay:pair": "node receivers/mac-bridge/connector.mjs pair",
+    "relay:revoke": "node receivers/mac-bridge/connector.mjs revoke",
+    "setup": "node scripts/setup.mjs"
+  }
+}

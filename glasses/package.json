@@ -1,0 +1,33 @@
+{
+  "name": "gesturetv-glasses",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "tsc --noEmit",
+    "build": "node scripts/notices.mjs && tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test:e2e": "node scripts/e2e.mjs",
+    "notices": "node scripts/notices.mjs",
+    "audit": "node scripts/audit-dist.mjs"
+  },
+  "dependencies": {
+    "@wearables-ui-toolkit/icons": "131.50.0",
+    "@wearables-ui-toolkit/mrbd": "131.50.0",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-router-dom": "7.18.8"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.14",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.1.1",
+    "playwright": "1.55.1",
+    "sharp": "0.35.6",
+    "typescript": "5.9.3",
+    "vite": "8.4.4"
+  },
+  "description": "GestureTV web app for Meta Ray-Ban Display (served by the GestureTV Worker)",
+  "license": "MIT"
+}

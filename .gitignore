@@ -1,0 +1,31 @@
+# Local configuration (contains your TV address)
+.env
+.env.*
+!.env.example
+
+node_modules/
+*.log
+.DS_Store
+
+# Glasses app build and test output
+glasses/dist/
+glasses/.wearables-test/
+glasses/deploy/
+
+# Fire TV API experiment (results contain no secrets, but stay local)
+.firetv-api-results.json
+
+# ADB client key for the Fire TV receiver probe (private key; never commit)
+.gesturetv-adbkey
+
+# Fire TV receiver build output
+receivers/firetv/app/build/
+.firetv-api-soak.jsonl
+
+# Personal artifacts (deep-link QR for a specific deployment)
+glasses/qr-publish.png
+
+# Setup tool state (non-secret) and generated QR
+.gesturetv.json
+gesturetv-glasses-qr.png
+.gesturetv.secrets.json

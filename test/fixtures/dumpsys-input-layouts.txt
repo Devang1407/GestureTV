@@ -1,0 +1,16 @@
+      Path: <virtual>
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      Path: /dev/input/event2
+      KeyLayoutFile: /system/usr/keylayout/Vendor_3697_Product_0002.kl
+      Path: /dev/input/event0
+      KeyLayoutFile: /system/usr/keylayout/Vendor_3697_Product_0001.kl
+      Path: /dev/input/event1
+      KeyLayoutFile: /system/usr/keylayout/Vendor_3697_Product_0001.kl
+      Path: /dev/input/event3
+      KeyLayoutFile: 
+      Path: /dev/input/event4
+      KeyLayoutFile: 
+      Path: /dev/input/event6
+      KeyLayoutFile: /system/usr/keylayout/Generic.kl
+      Path: /dev/input/event5
+      KeyLayoutFile: /system/usr/keylayout/Vendor_0171_Product_0412.kl
